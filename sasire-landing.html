@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SASIRÉ — Heritage for The Global Nomad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF7F2;
+    --deep-indigo: #1C1F2E;
+    --charcoal: #2A2A2A;
+    --warm-gold: #B8995A;
+    --muted-gold: #D4B87A;
+    --rust: #8B4A2F; 
+    --slate-blue: #3D4A6B;
+    --text-muted: #7A7469;
+    --border-thin: rgba(184,153,90,0.25);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border-thin);
+    transition: all 0.4s ease;
+  }
+
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--deep-indigo);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--warm-gold);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+  }
+
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--warm-gold); }
+
+  .nav-cta {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gold);
+    text-decoration: none;
+    border: 0.5px solid var(--warm-gold);
+    padding: 0.6rem 1.4rem;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--warm-gold);
+    color: var(--warm-white);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--deep-indigo);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('backgroundhome.jpeg') center/cover no-repeat;
+    opacity: 0.35;
+  }
+
+  .hero-badge {
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted-gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 0.5px;
+    background: var(--muted-gold);
+    vertical-align: middle;
+    margin-right: 1rem;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: var(--font-serif);
+    font-size: 4.5rem;
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--muted-gold);
+  }
+
+  .hero-subtitle {
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    max-width: 22rem;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    position: relative;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--warm-gold);
+    color: var(--deep-indigo);
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--muted-gold);
+  }
+
+  .btn-ghost {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+
+  .btn-ghost::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .btn-ghost:hover { color: var(--muted-gold); }
+  .btn-ghost:hover::after { transform: translateX(4px); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 4rem;
+    position: relative;
+  }
+
+  .hero-right-label {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .hero-right-heading {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--deep-indigo);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-right-text {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-muted);
+    max-width: 28rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-right-quote {
+    border-left: 2px solid var(--warm-gold);
+    padding-left: 1.5rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--slate-blue);
+    line-height: 1.6;
+  }
+
+  /* ESTABLISHED */
+  .banner-strip {
+    background: var(--deep-indigo);
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    overflow: hidden;
+  }
+
+  .banner-item {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    white-space: nowrap;
+  }
+
+  .banner-divider {
+    width: 3px;
+    height: 3px;
+    background: var(--warm-gold);
+    border-radius: 50%;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    padding: 8rem 4rem;
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .philosophy-visual {
+    position: relative;
+    height: 600px;
+  }
+
+  .philosophy-img-main {
+    position: absolute;
+    top: 0; left: 0;
+    width: 80%;
+    height: 85%;
+    object-fit: cover;
+    background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80') center/cover;
+    filter: sepia(15%);
+  }
+
+  .philosophy-img-accent {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 55%;
+    height: 50%;
+    background: url('https://images.unsplash.com/photo-1551028150-64b9f398f678?w=500&q=80') center/cover;
+    border: 4px solid var(--warm-white);
+  }
+
+  .philosophy-year {
+    position: absolute;
+    top: 50%;
+    right: -1rem;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--warm-gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .philosophy-content {}
+
+  .section-label {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warm-gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 0.5px;
+    background: var(--warm-gold);
+  }
+
+  .section-heading {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--deep-indigo);
+    margin-bottom: 2rem;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--warm-gold);
+  }
+
+  .section-text {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .philosophy-highlight {
+    background: var(--cream);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    border-top: 1px solid var(--border-thin);
+    border-bottom: 1px solid var(--border-thin);
+  }
+
+  .philosophy-highlight p {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--deep-indigo);
+    line-height: 1.6;
+  }
+
+  /* COLLECTION */
+  .collection {
+    background: var(--cream);
+    padding: 8rem 4rem;
+  }
+
+  .collection-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .collection-link {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gold);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+
+  .collection-link:hover { gap: 1rem; }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .product-card {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+    overflow: hidden;
+  }
+
+  .product-img-inner {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  .product-card:hover .product-img-inner {
+    transform: scale(1.04);
+  }
+
+  .product-number {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.6);
+    background: rgba(28,31,46,0.4);
+    padding: 0.3rem 0.7rem;
+    backdrop-filter: blur(4px);
+  }
+
+  .product-info {
+    padding: 1.5rem 0 0;
+  }
+
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--deep-indigo);
+    margin-bottom: 0.3rem;
+  }
+
+  .product-desc {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .product-price {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--warm-gold);
+  }
+
+  /* ECHO / STORY */
+  .story {
+    background: var(--deep-indigo);
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .story-content .section-label { color: var(--muted-gold); }
+  .story-content .section-label::before { background: var(--muted-gold); }
+
+  .story-content .section-heading {
+    color: var(--cream);
+  }
+
+  .story-content .section-text {
+    color: rgba(245,240,232,0.55);
+  }
+
+  .story-quote {
+    border-left: 2px solid var(--warm-gold);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    background: rgba(245,240,232,0.04);
+  }
+
+  .story-quote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted-gold);
+    line-height: 1.7;
+  }
+
+  .story-visual {
+    position: relative;
+    height: 550px;
+  }
+
+  .story-img-main {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80%;
+    height: 90%;
+    background: url('https://images.unsplash.com/photo-1524041255072-7da0525d6b34?w=800&q=80') center/cover;
+  }
+
+  .story-img-accent {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 45%;
+    height: 40%;
+    background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80') center/cover;
+    border: 4px solid var(--deep-indigo);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--cream);
+    padding: 8rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'SASIRÉ';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif);
+    font-size: 18rem;
+    font-weight: 300;
+    color: rgba(184,153,90,0.06);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .cta-label {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--warm-gold);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .cta-heading {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    font-weight: 400;
+    color: var(--deep-indigo);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .cta-text {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    max-width: 34rem;
+    margin: 0 auto 3rem;
+    line-height: 1.9;
+    position: relative;
+  }
+
+  .btn-cta {
+    position: relative;
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    background: var(--deep-indigo);
+    color: var(--cream);
+    padding: 1.2rem 3rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-cta:hover {
+    background: var(--slate-blue);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep-indigo);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 0.5px solid rgba(184,153,90,0.2);
+  }
+
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+  }
+
+  .footer-copy {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.35);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--muted-gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * {
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.25s; }
+  .hero-subtitle { animation-delay: 0.4s; }
+  .hero-actions { animation-delay: 0.55s; }
+
+  .hero-right > * {
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-right-label { animation-delay: 0.3s; }
+  .hero-right-heading { animation-delay: 0.45s; }
+  .hero-right-text { animation-delay: 0.6s; }
+  .hero-right-quote { animation-delay: 0.75s; }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 4rem; min-height: 70vh; }
+    .hero-title { font-size: 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+
+    .philosophy, .story { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+    .philosophy-visual, .story-visual { height: 350px; }
+
+    .collection { padding: 5rem 2rem; }
+    .collection-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+    .cta-section { padding: 5rem 2rem; }
+    .cta-heading { font-size: 2.5rem; }
+
+    .banner-strip { gap: 1.5rem; padding: 1rem 2rem; flex-wrap: wrap; }
+
+    footer { flex-direction: column; gap: 1.5rem; padding: 2rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SASIR<span>É</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#collection" class="nav-cta">View Collection</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">Established 2024</div>
+    <h1 class="hero-title">The Soul of<br><em>South Kalimantan</em></h1>
+    <p class="hero-subtitle">Crafting a legacy where tradition meets contemporary elegance. Every thread tells a story of Banjar heritage, reimagined for the modern archive.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">Discover More</a>
+      <a href="#collection" class="btn-ghost">Check Out</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-label">Heritage for The Global Nomad</div>
+    <h2 class="hero-right-heading">Luxury for Those<br>Who Seek Depth</h2>
+    <p class="hero-right-text">We curate luxury for those who seek depth in their aesthetics—global seekers who value the rhythm of slow fashion and the profound stories woven into every fiber.</p>
+    <blockquote class="hero-right-quote">
+      In every stitch, we preserve a century of whispers from the Martapura river.
+    </blockquote>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner-strip">
+  <span class="banner-item">South Kalimantan Heritage</span>
+  <div class="banner-divider"></div>
+  <span class="banner-item">Sasirangan Tradition</span>
+  <div class="banner-divider"></div>
+  <span class="banner-item">Natural Fibers</span>
+  <div class="banner-divider"></div>
+  <span class="banner-item">Master Artisans</span>
+  <div class="banner-divider"></div>
+  <span class="banner-item">Quiet Luxury</span>
+  <div class="banner-divider"></div>
+  <span class="banner-item">Global Nomad</span>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-visual">
+    <div class="philosophy-img-main" style="background: url('philosophymain.jpeg') center/cover;"></div>
+    <div class="philosophy-year">Sasirangan — 2024</div>
+  </div>
+
+  <div class="philosophy-content">
+    <div class="section-label">The Philosophy</div>
+    <h2 class="section-heading">The Quiet Luxury<br>Inspired by <em>Tradition</em></h2>
+    <p class="section-text">SASIRÉ draws identity from "Sasirangan"—the traditional hand-dyed textile of South Kalimantan celebrated for its cultural depth and artisanal craftmanship.</p>
+    <p class="section-text">By blending heritage technique and contemporary design, each collection is thoughtfully crafted to honor tradition while embracing modern silhouettes, refined materials, and the essence of quiet luxury.</p>
+    <div class="philosophy-highlight">
+      <p>"SASIRÉ creates pieces that embody understated sophistication and timeless design."</p>
+    </div>
+    <a href="#collection" class="btn-primary" style="display:inline-block; margin-top:1rem;">Explore the Collection</a>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="collection-header">
+    <div>
+      <div class="section-label">The Archive</div>
+      <h2 class="section-heading" style="margin-bottom:0;">Collection</h2>
+    </div>
+    <a href="#" class="collection-link">View All Pieces →</a>
+  </div>
+
+  <div class="collection-grid">
+    <!-- Card 1 -->
+    <div class="product-card">
+      <div class="product-img" style="overflow:hidden;">
+        <div class="product-img-inner" style="background: url('iris.jpeg') center/cover; height: 100%; width: 100%; aspect-ratio: 3/4;"></div>
+      </div>
+      <span class="product-number">01</span>
+      <div class="product-info">
+        <div class="product-name">The Raja Outwear</div>
+        <div class="product-desc">Hand-dyed Indigo with traditional star-like motifs</div>
+        <div class="product-price">USD 32.00</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card">
+      <div class="product-img" style="overflow:hidden; margin-top: 3rem;">
+        <div class="product-img-inner" style="background: url('ombak.jpeg') center/cover; height: 100%; width: 100%; aspect-ratio: 3/4;"></div>
+      </div>
+      <span class="product-number">02</span>
+      <div class="product-info">
+        <div class="product-name">Ombak Silk Blouse</div>
+        <div class="product-desc">Capturing the fluid motion of coastal tides in silk-cotton blend</div>
+        <div class="product-price">USD 40.00</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card">
+      <div class="product-img" style="overflow:hidden;">
+        <div class="product-img-inner" style="background: url('Rajaoutwear.jpeg') center/cover; height: 100%; width: 100%; aspect-ratio: 3/4;"></div>
+      </div>
+      <span class="product-number">03</span>
+      <div class="product-info">
+        <div class="product-name">The Iris Caftan</div>
+        <div class="product-desc">Deep ochre accents featuring the sacred Pudak leaf pattern</div>
+        <div class="product-price">USD 45.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / ECHO -->
+<section class="story" id="about">
+  <div class="story-content">
+    <div class="section-label">The Echo</div>
+    <h2 class="section-heading">The Echo of <em style="color:var(--muted-gold);">Sasirangan</em></h2>
+    <p class="section-text">Sasirangan is more than a fabric; it is a sacred tapestry of South Kalimantan. Historically used in healing ceremonies, the intricate patterns are created through a meticulous 'sirang' (stitch) technique, protecting the wearer through symbolic geometry.</p>
+    <div class="story-quote">
+      <p>"We do not just make clothes; we curate a living history."</p>
+    </div>
+    <p class="section-text">SASIRÉ honors this ancestral wisdom by sourcing only the finest natural fibers and working with master artisans who have kept these secrets for generations.</p>
+  </div>
+  <div class="story-visual">
+    <div class="story-img-main" style="background: url('echo.jpeg') center/cover;"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-label">Begin Your Journey</div>
+  <h2 class="cta-heading">Your collection begins<br><em style="font-style:italic; color:var(--warm-gold);">with a single thread.</em></h2>
+  <p class="cta-text">Seeking a bespoke piece or private viewing? Our concierge is available to guide your selection through the Collection Archive.</p>
+  <a href="#" class="btn-cta">Start Your Collection</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SASIRÉ</div>
+  <p class="footer-copy">© 2026 SASIRÉ. All rights reserved. Crafted in South Kalimantan.</p>
+  <ul class="footer-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = window.scrollY > 60
+      ? 'rgba(184,153,90,0.35)'
+      : 'rgba(184,153,90,0.15)';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.product-card, .philosophy-content, .story-content, .cta-heading, .cta-text').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
